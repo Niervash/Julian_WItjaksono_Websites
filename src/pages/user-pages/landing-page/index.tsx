@@ -15,9 +15,9 @@ const LandingPages: React.FC<props> = () => {
     <>
       <UserLayout>
         <AboutMe />
-        <ToolsCarousel />
-        <CertificatesPage />
         <ProjectsPage />
+        <CertificatesPage />
+        <ToolsCarousel />
         <ContactSection />
       </UserLayout>
     </>

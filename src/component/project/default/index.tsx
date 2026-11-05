@@ -1,101 +1,141 @@
-import React from "react";
-import { motion } from "framer-motion";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { projects } from "../../../column";
-import { ArrowUpRight } from "lucide-react";
+import { ExternalLink, Github, ArrowRight } from "lucide-react";
 
 const ProjectsPage: React.FC = () => {
+  const [filter, setFilter] = useState<string>("All");
+
+  const categories = ["All", "React", "Next.js", "Python", "Full-Stack"];
+
+  const filteredProjects = projects.filter((project) => {
+    if (filter === "All") return true;
+    return project.technologies.some((tech) =>
+      tech.toLowerCase().includes(filter.toLowerCase()),
+    );
+  });
+
   return (
-    <section id="projects" className="bg-white py-24 md:py-32">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
-        
-        <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
-          <div className="max-w-2xl">
-            <motion.span 
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              className="text-xs uppercase tracking-[0.3em] text-accent font-medium mb-4 block"
-            >
-              Selected Works
-            </motion.span>
-            <motion.h2 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              className="text-4xl md:text-6xl font-serif"
-            >
-              Building the future of <br />
-              <span className="italic font-normal">intelligence.</span>
-            </motion.h2>
+    <section
+      id="projects"
+      className="py-20 bg-slate-50 border-b border-slate-200/60"
+    >
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        {/* Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <span className="text-xs uppercase tracking-widest font-bold text-blue-600 bg-blue-50 px-3 py-1 rounded-full">
+              Portfolio
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight font-sans mt-3">
+              Project & Portfolio
+            </h2>
+            <p className="text-slate-600 text-sm sm:text-base font-sans mt-1 max-w-xl">
+              Dokumentasi Project profesional maupun personal yang telah di
+              buat.
+            </p>
           </div>
-          <motion.p 
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            className="text-slate-500 font-light max-w-sm text-right hidden md:block"
-          >
-            A collection of innovative projects spanning artificial intelligence, full-stack systems, and cutting-edge web technologies.
-          </motion.p>
+
+          {/* Filter Pills */}
+          <div className="flex flex-wrap gap-2">
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                onClick={() => setFilter(cat)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold font-sans transition-colors ${
+                  filter === cat
+                    ? "bg-slate-900 text-white shadow-sm"
+                    : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-100"
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20">
-          {projects.map((project, index) => (
-            <motion.div
+        {/* Projects Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {filteredProjects.map((project) => (
+            <div
               key={project.id}
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: index * 0.1 }}
-              viewport={{ once: true }}
-              className="group"
+              className="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between"
             >
-              <Link to={`/projects/${project.id}`} className="block space-y-6">
-                <div className="relative aspect-[16/10] overflow-hidden bg-slate-100 grayscale group-hover:grayscale-0 transition-all duration-700">
+              <div>
+                {/* Project Image Header */}
+                <div className="relative aspect-[16/9] bg-slate-100 overflow-hidden border-b border-slate-100">
                   <img
                     src={project.image}
                     alt={project.title}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000"
+                    className="w-full h-full object-cover"
+                    onError={(e) => {
+                      (e.target as HTMLImageElement).src =
+                        "https://via.placeholder.com/600x400?text=Project+Preview";
+                    }}
                   />
-                  <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/10 transition-colors duration-700" />
-                  <div className="absolute top-6 right-6 p-3 bg-white/90 backdrop-blur rounded-full opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-y-4 group-hover:translate-y-0 shadow-xl">
-                    <ArrowUpRight size={24} className="text-primary" />
+                  <div className="absolute top-3 right-3 bg-slate-900/80 backdrop-blur-md text-white text-[11px] font-semibold px-2.5 py-1 rounded-full font-sans">
+                    {project.date}
                   </div>
                 </div>
 
-                <div className="space-y-4">
-                  <div className="flex justify-between items-start">
-                    <h3 className="text-2xl font-serif group-hover:italic transition-all duration-300">
-                      {project.title}
-                    </h3>
-                    <span className="text-xs font-light text-accent uppercase tracking-widest pt-2">
-                      {project.date}
-                    </span>
-                  </div>
-                  
-                  <p className="text-slate-500 font-light leading-relaxed line-clamp-2">
+                {/* Content Body */}
+                <div className="p-6 space-y-4">
+                  <h3 className="text-xl font-bold text-slate-900 font-sans tracking-tight">
+                    {project.title}
+                  </h3>
+
+                  <p className="text-slate-600 text-sm leading-relaxed font-sans line-clamp-3">
                     {project.description}
                   </p>
 
-                  <div className="flex flex-wrap gap-x-6 gap-y-2 pt-2">
-                    {project.technologies.slice(0, 4).map((tech) => (
+                  {/* Tech Badges */}
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {project.technologies.map((tech) => (
                       <span
                         key={tech}
-                        className="text-[10px] uppercase tracking-[0.2em] text-accent font-bold"
+                        className="text-[11px] font-medium font-sans px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 border border-slate-200/60"
                       >
                         {tech}
                       </span>
                     ))}
                   </div>
                 </div>
-              </Link>
-            </motion.div>
-          ))}
-        </div>
+              </div>
 
-        <div className="mt-24 text-center">
-          <Link 
-            to="/projects" 
-            className="inline-block px-12 py-5 border border-slate-200 text-sm uppercase tracking-[0.3em] font-bold hover:bg-primary hover:text-white hover:border-primary transition-all duration-500"
-          >
-            Explore All Projects
-          </Link>
+              {/* Card Footer Action Links */}
+              <div className="px-6 py-4 bg-slate-50/70 border-t border-slate-100 flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs font-semibold text-blue-600 hover:text-blue-700 flex items-center gap-1.5 font-sans"
+                    >
+                      <ExternalLink size={14} /> Demo Live
+                    </a>
+                  )}
+                  {project.repoUrl && (
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-1.5 font-sans"
+                    >
+                      <Github size={14} /> Source Code
+                    </a>
+                  )}
+                </div>
+
+                <Link
+                  to={`/projects/${project.id}`}
+                  className="text-xs font-bold text-slate-800 hover:text-blue-600 flex items-center gap-1 font-sans transition-colors"
+                >
+                  Detail <ArrowRight size={14} />
+                </Link>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>

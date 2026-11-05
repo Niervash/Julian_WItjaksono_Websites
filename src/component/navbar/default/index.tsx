@@ -1,123 +1,148 @@
 import React, { useState, useEffect } from "react";
-import { NavLink, useLocation } from "react-router-dom";
-import { Menu, X } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { Menu, X, Code2 } from "lucide-react";
 
 const NavbarMain: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const location = useLocation();
+  const [activeSection, setActiveSection] = useState("about");
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 10);
+      setScrolled(window.scrollY > 20);
+
+      const sections = ["about", "skills", "certificates", "projects", "contact"];
+      const scrollPosition = window.scrollY + 150;
+
+      for (const section of sections) {
+        const el = document.getElementById(section);
+        if (el) {
+          const top = el.offsetTop;
+          const height = el.offsetHeight;
+          if (scrollPosition >= top && scrollPosition < top + height) {
+            setActiveSection(section);
+            break;
+          }
+        }
+      }
     };
+
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  useEffect(() => {
-    setIsMenuOpen(false);
-  }, [location]);
-
-  const menuItems = [
-    { path: "/home", label: "Home" },
-    {
-      path: "https://ai-powered-document-intelligence-sy.vercel.app",
-      label: "Project",
-    },
-    { path: "/cv", label: "Curriculum Vitae" },
+  const navLinks = [
+    { href: "#about", label: "Tentang" },
+    { href: "#skills", label: "Keahlian" },
+    { href: "#certificates", label: "Sertifikat" },
+    { href: "#projects", label: "Proyek" },
+    { href: "#contact", label: "Kontak" },
   ];
 
-  const getNavLinkClass = ({ isActive }: { isActive: boolean }) => {
-    return `text-[10px] md:text-xs uppercase tracking-[0.2em] transition-colors duration-200 ${
-      isActive
-        ? "text-primary font-bold border-b border-primary"
-        : "text-accent hover:text-primary"
-    }`;
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (href.startsWith("#")) {
+      e.preventDefault();
+      const id = href.replace("#", "");
+      const element = document.getElementById(id);
+      if (element) {
+        element.scrollIntoView({ behavior: "smooth" });
+        setActiveSection(id);
+      }
+      setIsMenuOpen(false);
+    }
   };
 
   return (
-    <>
-      <nav
-        className={`fixed top-0 left-0 right-0 z-[100] transition-colors duration-300 ${
-          scrolled || isMenuOpen
-            ? "bg-white/95 backdrop-blur-sm py-4 shadow-sm"
-            : "bg-transparent py-6"
-        }`}
-      >
-        <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
-          <NavLink to="/home" className="z-[110]">
-            <span className="text-lg md:text-xl font-serif tracking-tighter text-primary whitespace-nowrap">
-              Julian Witjaksono
-            </span>
-          </NavLink>
-
-          {/* Desktop Menu */}
-          <div className="hidden md:flex items-center space-x-10">
-            {menuItems.map((item) => (
-              <NavLink
-                key={item.path}
-                to={item.path}
-                className={getNavLinkClass}
-              >
-                {item.label}
-              </NavLink>
-            ))}
-            <a
-              href="#contact"
-              className="px-5 py-2 bg-primary text-white text-[10px] uppercase tracking-[0.2em] font-bold hover:bg-slate-800 transition-colors duration-200"
-            >
-              Contact
-            </a>
+    <nav
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
+        scrolled
+          ? "bg-white/90 backdrop-blur-md py-3 shadow-sm border-b border-slate-200/60"
+          : "bg-white py-5 border-b border-slate-100"
+      }`}
+    >
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between">
+        {/* Brand Logo */}
+        <a
+          href="#about"
+          onClick={(e) => handleNavClick(e, "#about")}
+          className="flex items-center gap-2 group"
+        >
+          <div className="p-1.5 bg-slate-900 text-white rounded-lg group-hover:bg-blue-600 transition-colors">
+            <Code2 size={18} />
           </div>
+          <span className="text-base font-bold text-slate-900 tracking-tight font-sans">
+            Julian<span className="text-blue-600">.dev</span>
+          </span>
+        </a>
 
-          {/* Mobile Toggle */}
-          <button
-            className="md:hidden text-primary z-[110] p-1"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-          >
-            {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
+        {/* Desktop Navigation */}
+        <div className="hidden md:flex items-center space-x-1">
+          {navLinks.map((link) => {
+            const isActive = activeSection === link.href.replace("#", "");
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={(e) => handleNavClick(e, link.href)}
+                className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+                  isActive
+                    ? "bg-slate-100 text-blue-600 font-semibold"
+                    : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
+                }`}
+              >
+                {link.label}
+              </a>
+            );
+          })}
         </div>
 
-        {/* Mobile Menu Overlay - Simplified Animation */}
-        <AnimatePresence>
-          {isMenuOpen && (
-            <motion.div
-              initial={{ opacity: 0, y: -5 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -5 }}
-              transition={{ duration: 0.2 }}
-              className="absolute top-0 left-0 right-0 bg-white border-b border-slate-100 pt-20 pb-8 px-6 md:hidden shadow-lg"
+        {/* Action Button */}
+        <div className="hidden md:flex items-center gap-3">
+          <a
+            href="#contact"
+            onClick={(e) => handleNavClick(e, "#contact")}
+            className="px-4 py-2 text-xs uppercase tracking-wider font-semibold text-white bg-slate-900 rounded-lg hover:bg-blue-600 transition-colors"
+          >
+            Hubungi Saya
+          </a>
+        </div>
+
+        {/* Mobile Menu Toggle */}
+        <button
+          onClick={() => setIsMenuOpen(!isMenuOpen)}
+          className="md:hidden p-2 text-slate-700 hover:text-slate-900 rounded-lg hover:bg-slate-100 transition-colors"
+          aria-label="Toggle Navigation"
+        >
+          {isMenuOpen ? <X size={22} /> : <Menu size={22} />}
+        </button>
+      </div>
+
+      {/* Mobile Menu Dropdown */}
+      {isMenuOpen && (
+        <div className="md:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-5 space-y-2 shadow-lg">
+          {navLinks.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              onClick={(e) => handleNavClick(e, link.href)}
+              className="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:text-blue-600 hover:bg-slate-50 transition-colors"
             >
-              <ul className="flex flex-col space-y-5">
-                {menuItems.map((item) => (
-                  <li key={item.path}>
-                    <NavLink
-                      to={item.path}
-                      className="text-sm uppercase tracking-widest text-primary font-medium block"
-                    >
-                      {item.label}
-                    </NavLink>
-                  </li>
-                ))}
-                <li className="pt-2">
-                  <a
-                    href="#contact"
-                    className="block w-full text-center py-3 bg-primary text-white text-[10px] uppercase tracking-widest font-bold"
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    Contact
-                  </a>
-                </li>
-              </ul>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </nav>
-    </>
+              {link.label}
+            </a>
+          ))}
+          <div className="pt-2 border-t border-slate-100">
+            <a
+              href="#contact"
+              onClick={(e) => handleNavClick(e, "#contact")}
+              className="block text-center w-full py-2.5 text-xs uppercase tracking-wider font-bold text-white bg-slate-900 rounded-lg hover:bg-blue-600 transition-colors"
+            >
+              Hubungi Saya
+            </a>
+          </div>
+        </div>
+      )}
+    </nav>
   );
 };
 
 export default NavbarMain;
+

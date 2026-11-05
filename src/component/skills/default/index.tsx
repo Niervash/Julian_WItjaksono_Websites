@@ -1,76 +1,141 @@
-import { motion, useAnimationFrame, useMotionValue } from "framer-motion";
+import React from "react";
 import {
-  SiTypescript, SiReact, SiTailwindcss, SiGit, SiDocker,
-  SiPython, SiTensorflow, SiPytorch, SiScikitlearn, SiPandas, SiNumpy,
-  SiTableau, SiPostgresql,
+  SiTypescript,
+  SiReact,
+  SiTailwindcss,
+  SiGit,
+  SiDocker,
+  SiPython,
+  SiTensorflow,
+  SiPytorch,
+  SiScikitlearn,
+  SiPandas,
+  SiNumpy,
+  SiPostgresql,
+  SiNodedotjs,
+  SiJavascript,
+  SiMysql,
+  SiFlask,
+  SiFastapi,
 } from "react-icons/si";
 
-const tools = [
-  { name: "Python", icon: SiPython },
-  { name: "TypeScript", icon: SiTypescript },
-  { name: "React", icon: SiReact },
-  { name: "TensorFlow", icon: SiTensorflow },
-  { name: "PyTorch", icon: SiPytorch },
-  { name: "Scikit-learn", icon: SiScikitlearn },
-  { name: "Tailwind CSS", icon: SiTailwindcss },
-  { name: "PostgreSQL", icon: SiPostgresql },
-  { name: "Docker", icon: SiDocker },
-  { name: "Git", icon: SiGit },
-  { name: "Pandas", icon: SiPandas },
-  { name: "NumPy", icon: SiNumpy },
-  { name: "Tableau", icon: SiTableau },
+const skillCategories = [
+  {
+    title: "Bahasa Pemrograman",
+    description: "Bahasa utama yang digunakan untuk pengolahan data & web",
+    skills: [
+      { name: "Python", icon: SiPython, level: "Advanced" },
+      { name: "TypeScript", icon: SiTypescript, level: "intermediate" },
+      { name: "JavaScript", icon: SiJavascript, level: "intermediate" },
+    ],
+  },
+  {
+    title: "Frontend & UI",
+    description: "Framework & tools pembuatan antarmuka web responsif",
+    skills: [
+      { name: "React", icon: SiReact, level: "intermediate" },
+      { name: "Tailwind CSS", icon: SiTailwindcss, level: "intermediate" },
+    ],
+  },
+  {
+    title: "Backend ",
+    description: "Pengembangan server, API, dan pengelolaan data",
+    skills: [
+      { name: "Node.js", icon: SiNodedotjs, level: "Intermediate" },
+      { name: "Flask", icon: SiFlask, level: "Intermediate" },
+      { name: "FastAPI", icon: SiFastapi, level: "Intermediate" },
+    ],
+  },
+  {
+    title: "Database",
+    description: "Pengembangan server, API, dan pengelolaan data",
+    skills: [
+      { name: "MySql", icon: SiMysql, level: "Intermediate" },
+      { name: "PostgreSQL", icon: SiPostgresql, level: "Intermediate" },
+    ],
+  },
+  {
+    title: "AI & Data Science",
+    description: "Library Machine Learning, Deep Learning, & Analisis Data",
+    skills: [
+      { name: "TensorFlow", icon: SiTensorflow, level: "Intermediate" },
+      { name: "PyTorch", icon: SiPytorch, level: "Intermediate" },
+      { name: "Scikit-learn", icon: SiScikitlearn, level: "Advanced" },
+      { name: "Pandas", icon: SiPandas, level: "Advanced" },
+      { name: "NumPy", icon: SiNumpy, level: "Advanced" },
+    ],
+  },
+  {
+    title: "DevOps & Tools",
+    description: "Kontainerisasi, kontrol versi, dan lingkungan kerja",
+    skills: [
+      { name: "Docker", icon: SiDocker, level: "Intermediate" },
+      { name: "Git", icon: SiGit, level: "Advanced" },
+    ],
+  },
 ];
 
 const ToolsCarousel: React.FC = () => {
-  const baseWidth = 160; 
-  const totalWidth = tools.length * baseWidth;
-  const x = useMotionValue(0);
-
-  useAnimationFrame(() => {
-    const speed = 0.5;
-    const newX = x.get() - speed;
-    if (newX <= -totalWidth) {
-      x.set(0);
-    } else {
-      x.set(newX);
-    }
-  });
-
   return (
-    <div className="w-full bg-slate-50 py-20 border-y border-slate-100 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 md:px-12 mb-16">
-        <div className="flex flex-col items-center space-y-4">
-          <span className="text-[10px] uppercase tracking-[0.4em] text-accent font-bold">Expertise</span>
-          <h2 className="text-3xl md:text-4xl font-serif text-center">Toolkit & Technologies</h2>
+    <section
+      id="skills"
+      className="py-20 bg-slate-50 border-b border-slate-200/60"
+    >
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        {/* Section Header */}
+        <div className="text-center max-w-2xl mx-auto mb-14">
+          <span className="text-xs uppercase tracking-widest font-bold text-blue-600 bg-blue-50 px-3 py-1 rounded-full">
+            Technical Stack
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight font-sans mt-3">
+            Keahlian & Teknologi
+          </h2>
+          <p className="text-slate-600 text-sm sm:text-base font-sans mt-2">
+            Teknologi dan tools yang saya kuasai dan gunakan dalam membangun
+            aplikasi.
+          </p>
+        </div>
+
+        {/* Categories Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {skillCategories.map((cat, idx) => (
+            <div
+              key={idx}
+              className="bg-white rounded-xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow"
+            >
+              <h3 className="text-lg font-bold text-slate-900 font-sans mb-1">
+                {cat.title}
+              </h3>
+              <p className="text-xs text-slate-500 font-sans mb-4">
+                {cat.description}
+              </p>
+
+              <div className="space-y-3">
+                {cat.skills.map((skill, sIdx) => {
+                  const Icon = skill.icon;
+                  return (
+                    <div
+                      key={sIdx}
+                      className="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 border border-slate-100"
+                    >
+                      <div className="flex items-center gap-3">
+                        <Icon className="w-5 h-5 text-slate-700" />
+                        <span className="text-sm font-semibold text-slate-800 font-sans">
+                          {skill.name}
+                        </span>
+                      </div>
+                      <span className="text-[11px] font-medium text-blue-600 bg-blue-50 px-2 py-0.5 rounded">
+                        {skill.level}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
-      
-      <div
-        className="relative"
-        style={{
-          maskImage: "linear-gradient(to right, transparent, black 15%, black 85%, transparent)",
-        }}
-      >
-        <motion.div className="flex items-center" style={{ x }}>
-          {[...Array(3)].flatMap((_, i) =>
-            tools.map((tool, index) => (
-              <div
-                key={`${tool.name}-${i}-${index}`}
-                className="flex flex-col items-center justify-center shrink-0 group transition-all duration-500"
-                style={{ width: baseWidth }}
-              >
-                <div className="p-6 bg-white border border-slate-100 shadow-sm group-hover:shadow-md group-hover:border-primary/20 group-hover:-translate-y-1 transition-all duration-300">
-                  <tool.icon className="w-10 h-10 text-slate-400 group-hover:text-primary transition-colors duration-300" />
-                </div>
-                <span className="mt-4 text-[10px] uppercase tracking-widest font-bold text-slate-400 group-hover:text-primary transition-colors duration-300">
-                  {tool.name}
-                </span>
-              </div>
-            )),
-          )}
-        </motion.div>
-      </div>
-    </div>
+    </section>
   );
 };
 

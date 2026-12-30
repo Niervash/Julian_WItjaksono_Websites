@@ -1,16 +1,24 @@
 import React from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { Github, Linkedin, Mail, Code2 } from "lucide-react";
 
 const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const isHomePage = location.pathname === "/home";
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     if (href.startsWith("#")) {
       e.preventDefault();
       const id = href.replace("#", "");
-      const element = document.getElementById(id);
-      if (element) {
-        element.scrollIntoView({ behavior: "smooth" });
+      if (isHomePage) {
+        const element = document.getElementById(id);
+        if (element) {
+          element.scrollIntoView({ behavior: "smooth" });
+        }
+      } else {
+        navigate("/home", { state: { scrollTo: id } });
       }
     }
   };
@@ -26,7 +34,8 @@ const Footer: React.FC = () => {
               <Code2 size={18} />
             </div>
             <span className="text-lg font-bold text-white tracking-tight font-sans">
-              Julian<span className="text-blue-400">.dev</span>
+              Julian{" "}
+              <span className="text-blue-400">Witjaksono</span>
             </span>
           </div>
 
@@ -65,4 +74,3 @@ const Footer: React.FC = () => {
 };
 
 export default Footer;
-

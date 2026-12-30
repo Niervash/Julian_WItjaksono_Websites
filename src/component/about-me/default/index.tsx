@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { IlovemySelf } from "../../../assets";
 import {
   ArrowRight,
@@ -9,9 +10,13 @@ import {
   Award,
   Code,
   CheckCircle,
+  Presentation,
 } from "lucide-react";
+import usePresentationAvailability from "../../../hooks/usePresentationAvailability";
 
 const AboutMe: React.FC = () => {
+  const presentation = usePresentationAvailability();
+
   return (
     <section
       id="about"
@@ -87,6 +92,14 @@ const AboutMe: React.FC = () => {
               >
                 <Download size={16} /> Resume / CV
               </a>
+              {presentation.status === "available" && (
+                <Link
+                  to="/portfolio-ppt"
+                  className="px-5 py-3 rounded-lg bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white border border-blue-100 hover:border-blue-600 font-medium text-sm transition-colors flex items-center gap-2 font-sans"
+                >
+                  <Presentation size={16} /> Lihat Portfolio PPT
+                </Link>
+              )}
               <a
                 href="#contact"
                 className="px-4 py-3 rounded-lg border border-slate-300 text-slate-700 hover:text-slate-900 hover:border-slate-400 font-medium text-sm transition-colors flex items-center gap-2 font-sans"

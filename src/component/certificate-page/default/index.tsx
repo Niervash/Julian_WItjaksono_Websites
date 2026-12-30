@@ -1,94 +1,46 @@
-import React, { useState, useEffect } from "react";
-import { X, ExternalLink, Award, Calendar } from "lucide-react";
+import React, { useCallback, useEffect, useState } from "react";
+import { X, Award, Calendar, ZoomIn } from "lucide-react";
+import { certificates } from "../../../column";
+import type { Certificate } from "../../../column";
 
-interface Certificate {
-  id: string;
-  title: string;
-  year: string;
-  issuer?: string;
-  imageUrl: string;
-}
+const CERTIFICATE_FALLBACK_IMAGE = "/images/certificate-placeholder.svg";
 
-const fallbackCertificates: Certificate[] = [
-  {
-    id: "cert-fallback-1",
-    title: "Full-Stack Web Development Specialization",
-    year: "2024",
-    issuer: "Dicoding / Coursera",
-    imageUrl: "https://via.placeholder.com/800x600?text=Sertifikat+Web+Development",
-  },
-  {
-    id: "cert-fallback-2",
-    title: "Machine Learning & AI Engineering",
-    year: "2023",
-    issuer: "Google / Kaggle",
-    imageUrl: "https://via.placeholder.com/800x600?text=Sertifikat+Machine+Learning",
-  },
-  {
-    id: "cert-fallback-3",
-    title: "Frontend Development with React & TypeScript",
-    year: "2023",
-    issuer: "FreeCodeCamp",
-    imageUrl: "https://via.placeholder.com/800x600?text=Sertifikat+React+TypeScript",
-  },
-];
+const handleImageError = (event: React.SyntheticEvent<HTMLImageElement>) => {
+  const image = event.currentTarget;
+  if (image.getAttribute("src") !== CERTIFICATE_FALLBACK_IMAGE) {
+    image.src = CERTIFICATE_FALLBACK_IMAGE;
+  }
+};
 
 const CertificatesPage: React.FC = () => {
-  const [certificates, setCertificates] = useState<Certificate[]>([]);
-  const [loading, setLoading] = useState<boolean>(true);
-  const [selectedImage, setSelectedImage] = useState<string | null>(null);
-  const [selectedTitle, setSelectedTitle] = useState<string>("");
+  const [selectedCert, setSelectedCert] = useState<Certificate | null>(null);
 
-  useEffect(() => {
-    const fetchCertificates = async () => {
-      try {
-        setLoading(true);
-        const response = await fetch(
-          "https://api.sheetbest.com/sheets/1699b264-1048-4cea-a075-ae49a038bf3d"
-        );
-        if (!response.ok) throw new Error("Connection failed");
-        const data = await response.json();
-        
-        if (Array.isArray(data) && data.length > 0) {
-          const formattedData = data.map((item: any, index: number) => ({
-            id: item.id || `cert-${index}`,
-            title: item.title || "Untitled Certificate",
-            year: item.year || "-",
-            issuer: item.issuer || "Penyelenggara Sertifikasi",
-            imageUrl: item.imageId?.trim()
-              ? `https://drive.google.com/thumbnail?id=${item.imageId.trim()}&sz=w1000`
-              : "https://via.placeholder.com/800x600?text=Certificate+Preview",
-          }));
-          setCertificates(formattedData);
-        } else {
-          setCertificates(fallbackCertificates);
-        }
-      } catch (err) {
-        console.warn("Using fallback certificates due to network/API error");
-        setCertificates(fallbackCertificates);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchCertificates();
+  const openModal = (cert: Certificate) => {
+    setSelectedCert(cert);
+  };
+
+  const closeModal = useCallback(() => {
+    setSelectedCert(null);
   }, []);
 
-  const openModal = (image: string, title: string) => {
-    setSelectedImage(image);
-    setSelectedTitle(title);
-    document.body.style.overflow = "hidden";
-  };
+  useEffect(() => {
+    if (!selectedCert) return;
 
-  const closeModal = () => {
-    setSelectedImage(null);
-    setSelectedTitle("");
-    document.body.style.overflow = "auto";
-  };
+    document.body.style.overflow = "hidden";
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") closeModal();
+    };
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [selectedCert, closeModal]);
 
   return (
     <section id="certificates" className="py-20 bg-white border-b border-slate-100">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-14">
           <span className="text-xs uppercase tracking-widest font-bold text-blue-600 bg-blue-50 px-3 py-1 rounded-full">
@@ -103,79 +55,110 @@ const CertificatesPage: React.FC = () => {
         </div>
 
         {/* Certificates Grid */}
-        {loading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[1, 2, 3].map((i) => (
-              <div
-                key={i}
-                className="bg-slate-50 border border-slate-200 rounded-xl aspect-[4/3] animate-pulse"
-              />
-            ))}
+        {certificates.length === 0 ? (
+          <div className="bg-slate-50 border border-dashed border-slate-300 rounded-2xl px-6 py-14 text-center">
+            <div className="w-12 h-12 mx-auto rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-4">
+              <Award size={24} />
+            </div>
+            <h3 className="text-base font-bold text-slate-900 font-sans">
+              Belum ada sertifikat untuk ditampilkan
+            </h3>
+            <p className="text-slate-500 text-sm font-sans mt-1">
+              Sertifikat akan segera dipublikasikan di halaman ini.
+            </p>
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {certificates.map((cert) => (
-              <div
+              <article
                 key={cert.id}
-                onClick={() => openModal(cert.imageUrl, cert.title)}
-                className="group bg-white rounded-xl border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-md transition-all cursor-pointer flex flex-col justify-between"
+                className="group bg-white rounded-xl border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col"
               >
-                {/* Image Preview Box */}
-                <div className="relative aspect-[16/10] bg-slate-100 overflow-hidden border-b border-slate-100">
+                {/* Image Preview */}
+                <button
+                  type="button"
+                  onClick={() => openModal(cert)}
+                  aria-label={`View Certificate: ${cert.title}`}
+                  className="relative block w-full aspect-[16/10] bg-slate-100 overflow-hidden border-b border-slate-100 text-left cursor-zoom-in"
+                >
                   <img
                     src={cert.imageUrl}
                     alt={cert.title}
+                    loading="lazy"
+                    onError={handleImageError}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    onError={(e) => {
-                      (e.target as HTMLImageElement).src =
-                        "https://via.placeholder.com/800x600?text=Sertifikat+Preview";
-                    }}
                   />
-                  <div className="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/20 transition-colors flex items-center justify-center">
+                  <span className="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/20 transition-colors flex items-center justify-center">
                     <span className="opacity-0 group-hover:opacity-100 transition-opacity bg-white/90 text-slate-900 text-xs font-semibold px-3 py-1.5 rounded-lg shadow flex items-center gap-1.5 font-sans">
-                      <ExternalLink size={14} /> Lihat Detail
+                      <ZoomIn size={14} /> Perbesar
                     </span>
-                  </div>
-                </div>
+                  </span>
+                </button>
 
                 {/* Content */}
-                <div className="p-5 space-y-3">
-                  <div className="flex items-center justify-between text-xs text-slate-500 font-sans">
-                    <span className="flex items-center gap-1.5 text-blue-600 font-semibold bg-blue-50 px-2 py-0.5 rounded">
-                      <Award size={13} /> {cert.issuer || "Verified"}
+                <div className="p-5 flex flex-col grow gap-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 font-sans">
+                    <span className="flex items-center gap-1.5 text-blue-600 font-semibold bg-blue-50 px-2 py-0.5 rounded min-w-0">
+                      <Award size={13} className="shrink-0" />
+                      <span className="truncate">{cert.issuer}</span>
                     </span>
-                    <span className="flex items-center gap-1 text-slate-400">
-                      <Calendar size={13} /> {cert.year}
+                    <span className="flex items-center gap-1 text-slate-400 shrink-0">
+                      <Calendar size={13} /> {cert.date}
                     </span>
                   </div>
 
-                  <h3 className="text-base font-bold text-slate-900 font-sans group-hover:text-blue-600 transition-colors line-clamp-2">
+                  <h3 className="text-base font-bold text-slate-900 font-sans leading-snug line-clamp-2">
                     {cert.title}
                   </h3>
+
+                  <div className="mt-auto pt-2">
+                    <button
+                      type="button"
+                      onClick={() => openModal(cert)}
+                      className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold font-sans bg-slate-100 text-slate-800 hover:bg-slate-900 hover:text-white transition-colors"
+                    >
+                      <ZoomIn size={14} /> View Certificate
+                    </button>
+                  </div>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
         )}
       </div>
 
       {/* Modal Image Viewer */}
-      {selectedImage && (
+      {selectedCert && (
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedCert.title}
           onClick={closeModal}
-          className="fixed inset-0 bg-slate-900/80 z-50 flex items-center justify-center p-4 sm:p-8 backdrop-blur-sm"
+          className="fixed inset-0 bg-slate-900/80 z-[60] flex items-center justify-center p-4 sm:p-8 backdrop-blur-sm"
         >
           <div
-            onClick={(e) => e.stopPropagation()}
+            onClick={(event) => event.stopPropagation()}
             className="relative bg-white rounded-2xl p-4 sm:p-6 max-w-4xl w-full shadow-2xl space-y-4"
           >
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <h3 className="text-base sm:text-lg font-bold text-slate-900 font-sans line-clamp-1 pr-4">
-                {selectedTitle}
-              </h3>
+            <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-3">
+              <div className="min-w-0">
+                <h3 className="text-base sm:text-lg font-bold text-slate-900 font-sans leading-snug pr-2">
+                  {selectedCert.title}
+                </h3>
+                <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 font-sans">
+                  <span className="flex items-center gap-1.5 text-blue-600 font-semibold">
+                    <Award size={13} /> {selectedCert.issuer}
+                  </span>
+                  <span className="flex items-center gap-1 text-slate-400">
+                    <Calendar size={13} /> {selectedCert.date}
+                  </span>
+                </p>
+              </div>
               <button
+                type="button"
                 onClick={closeModal}
-                className="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
+                aria-label="Tutup preview sertifikat"
+                className="shrink-0 p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
               >
                 <X size={20} />
               </button>
@@ -183,14 +166,16 @@ const CertificatesPage: React.FC = () => {
 
             <div className="max-h-[70vh] overflow-auto flex justify-center bg-slate-50 rounded-xl p-2 border border-slate-100">
               <img
-                src={selectedImage}
-                alt={selectedTitle}
-                className="max-h-[65vh] w-auto object-contain rounded-lg shadow-sm"
+                src={selectedCert.imageUrl}
+                alt={selectedCert.title}
+                onError={handleImageError}
+                className="max-h-[65vh] max-w-full w-auto object-contain rounded-lg shadow-sm"
               />
             </div>
 
             <div className="flex justify-end pt-2">
               <button
+                type="button"
                 onClick={closeModal}
                 className="px-4 py-2 text-xs font-semibold text-slate-700 bg-slate-100 rounded-lg hover:bg-slate-200 transition-colors font-sans"
               >
@@ -205,4 +190,3 @@ const CertificatesPage: React.FC = () => {
 };
 
 export default CertificatesPage;
-

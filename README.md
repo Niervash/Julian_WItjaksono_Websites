@@ -197,7 +197,7 @@ Status "Terverifikasi" berarti kode/demo publik sudah diperiksa dan sesuai deskr
 
 1. **Kontribusi pribadi** (`role`, `contributions`) untuk seluruh 10 proyek — saat ini masih kosong dan ditampilkan sebagai placeholder.
 2. **Screenshot asli** untuk: WALLASIDE.Edu, IULIUS.STUDIO, TERATUR, AI-Powered Document Intelligence System, dan Image Augmentation.
-3. **File presentasi** `public/presentations/portfolio.pptx` dan/atau `portfolio.pdf` — saat ini belum ada sehingga tombol presentasi disembunyikan.
+3. **File presentasi**: `public/presentations/portfolio.pptx` sudah tersedia (27 slide) sehingga tombol presentasi & viewer PPTX aktif. File PDF (`portfolio.pdf`) belum ada; tambahkan bila ingin menyediakan opsi/unduhan PDF.
 4. **Link publik** untuk proyek yang belum memiliki URL terverifikasi:
    - WALLASIDE.Edu, TERATUR, AI-Powered Document Intelligence System: repo/demo belum dapat diakses publik.
    - IULIUS.STUDIO: frontend/demo belum terverifikasi; backend (`IULIUS.STUDIO-BE`) terdeteksi publik di GitHub tetapi sengaja tidak ditautkan karena instruksi untuk tidak menampilkan repositori privat. Jika ingin ditampilkan, tambahkan URL-nya secara eksplisit di `repositories`.

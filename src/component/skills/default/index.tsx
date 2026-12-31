@@ -55,8 +55,8 @@ const skillCategories = [
     ],
   },
   {
-    title: "AI & Data Science",
-    description: "Library Machine Learning, Deep Learning, & Analisis Data",
+    title: "Machine Learning & Deep Learning",
+    description: "Library untuk pemodelan, pelatihan, dan analisis data.",
     skills: [
       { name: "TensorFlow", icon: SiTensorflow, level: "Intermediate" },
       { name: "PyTorch", icon: SiPytorch, level: "Intermediate" },
@@ -73,6 +73,11 @@ const skillCategories = [
       { name: "Git", icon: SiGit, level: "Advanced" },
     ],
   },
+];
+
+const orderedSkillCategories = [
+  ...skillCategories.filter((category) => category.title === "Machine Learning & Deep Learning"),
+  ...skillCategories.filter((category) => category.title !== "Machine Learning & Deep Learning"),
 ];
 
 const ToolsCarousel: React.FC = () => {
@@ -98,7 +103,7 @@ const ToolsCarousel: React.FC = () => {
 
         {/* Categories Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {skillCategories.map((cat, idx) => (
+          {orderedSkillCategories.map((cat, idx) => (
             <div
               key={idx}
               className="bg-white rounded-xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow"

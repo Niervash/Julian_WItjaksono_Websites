@@ -31,14 +31,14 @@ const AboutMe: React.FC = () => {
                 Julian Witjaksono
               </h1>
               <p className="text-lg sm:text-xl font-semibold text-blue-600 font-sans">
-                Data Scientist & Machine Learning Enthusiasm
+                Machine Learning &amp; Deep Learning Developer
               </p>
             </div>
 
             <p className="text-slate-600 text-base sm:text-lg leading-relaxed font-sans max-w-2xl">
               Halo! Saya adalah lulusan Ilmu Komputer yang berfokus pada
-              pembangunan sistem web modern, kecerdasan buatan (AI), dan
-              analisis data.{" "}
+              machine learning, deep learning, dan analisis data, dengan
+              pengembangan web sebagai kemampuan pendukung.{" "}
               <b>
                 Saya memiliki motivasi dan mimpi serta semangat juang yang
                 tinggi pada idealisme saya sebagai apa yang ingin saya tekuni.

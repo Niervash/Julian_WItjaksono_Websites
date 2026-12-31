@@ -1,3 +1,5 @@
+import { mlProjects } from "./mlProjectData";
+
 /**
  * Data proyek portfolio.
  *
@@ -14,11 +16,12 @@
  */
 
 export const PROJECT_CATEGORIES = [
+  "Deep Learning",
+  "Machine Learning",
+  "Data Science",
   "Frontend",
   "Backend",
   "Full Stack",
-  "Machine Learning",
-  "Data Science",
 ] as const;
 
 export type ProjectCategory = (typeof PROJECT_CATEGORIES)[number];
@@ -122,6 +125,8 @@ export interface Project {
   results: ProjectResult[];
   lessonsLearned: string[];
   screenshots: ProjectScreenshot[];
+  /** Ilustrasi pendukung kartu, bukan screenshot aplikasi. */
+  coverImage?: { src: string; alt: string };
   /** Repositori utama (tampil sebagai tombol GitHub di kartu). */
   githubUrl: string | null;
   /** Repositori tambahan yang tampil di halaman detail. */
@@ -150,6 +155,7 @@ export const projects: Project[] = [
     id: 1,
     title: "WALLASIDE.Edu",
     slug: "wallaside-edu",
+    coverImage: { src: "/projects/wallaside-education.svg", alt: "Ilustrasi alur program, pendaftaran, dan dashboard pendidikan" },
     category: ["Frontend"],
     tags: ["Interactive Platform", "Education"],
     description:
@@ -318,12 +324,13 @@ export const projects: Project[] = [
     status: "unverified",
     statusNote:
       "Kode dan demo belum dipublikasikan; informasi berdasarkan dokumentasi proyek. Mode demo berjalan dengan data di localStorage dan tidak mengklaim backend terpusat.",
-    featured: true,
+    featured: false,
   },
   {
     id: 2,
     title: "IULIUS.STUDIO",
     slug: "iulius-studio",
+    coverImage: { src: "/projects/iulius-fashion.svg", alt: "Ilustrasi katalog fashion, keranjang, dan pesanan" },
     category: ["Full Stack", "Frontend", "Backend"],
     tags: ["E-commerce", "Fashion"],
     description:
@@ -550,12 +557,13 @@ export const projects: Project[] = [
     status: "partial",
     statusNote:
       "Repositori dan demo tidak dipublikasikan. Detail backend mengacu pada dokumentasi repositori backend; frontend dan demo belum dapat diverifikasi publik.",
-    featured: true,
+    featured: false,
   },
   {
     id: 3,
     title: "TERATUR",
     slug: "teratur",
+    coverImage: { src: "/projects/teratur-operations.svg", alt: "Ilustrasi alur transaksi dan laporan operasional" },
     category: ["Frontend"],
     tags: ["Business Management", "Web Application"],
     description: "Aplikasi manajemen operasional bisnis berbasis web.",
@@ -704,13 +712,13 @@ export const projects: Project[] = [
     status: "unverified",
     statusNote:
       "Repositori dan demo belum dipublikasikan; informasi berdasarkan dokumentasi proyek. Frontend dan rancangan backend tidak diklaim sebagai sistem end-to-end yang terverifikasi.",
-    featured: true,
+    featured: false,
   },
   {
     id: 4,
     title: "MINERAL CLASSIFICATION USING CNN",
     slug: "mineral-classification-cnn",
-    category: ["Machine Learning", "Data Science"],
+    category: ["Deep Learning", "Machine Learning", "Data Science"],
     tags: ["Deep Learning", "Computer Vision"],
     description:
       "Eksperimen klasifikasi citra batuan dan mineral menggunakan CNN khusus dan transfer learning MobileNetV2.",
@@ -1214,12 +1222,13 @@ export const projects: Project[] = [
     status: "partial",
     statusNote:
       "Frontend dan demo live terverifikasi. Backend merupakan fork dengan penyesuaian database & server; runtime backend pada demo bergantung pada URL API (tunnel sementara), sehingga integrasi end-to-end belum terverifikasi.",
-    featured: true,
+    featured: false,
   },
   {
     id: 6,
     title: "AI-POWERED DOCUMENT INTELLIGENCE SYSTEM",
     slug: "ai-document-intelligence",
+    coverImage: { src: "/projects/document-intelligence.svg", alt: "Ilustrasi pemrosesan dokumen menjadi informasi terstruktur" },
     category: ["Frontend"],
     tags: ["AI Application", "Document Processing"],
     description:
@@ -1340,7 +1349,7 @@ export const projects: Project[] = [
     status: "unverified",
     statusNote:
       "Repositori dan demo belum dapat diakses publik; informasi berdasarkan dokumentasi proyek. Pemrosesan AI belum terverifikasi berjalan.",
-    featured: true,
+    featured: false,
   },
 
   // ---------------------------------------------------------------------------
@@ -2051,6 +2060,7 @@ export const projects: Project[] = [
     id: 10,
     title: "Image Augmentation",
     slug: "image-augmentation",
+    coverImage: { src: "/projects/image-augmentation.svg", alt: "Ilustrasi variasi citra batik melalui augmentasi" },
     category: ["Machine Learning", "Data Science"],
     tags: ["Computer Vision", "Data Preprocessing"],
     description:
@@ -2195,13 +2205,27 @@ export const projects: Project[] = [
     status: "verified",
     statusNote:
       "Repositori publik berisi batik_augmented.py, README, dan requirements.txt; proyek ini berupa skrip tanpa antarmuka atau demo web.",
-    featured: false,
+    featured: true,
   },
+  ...mlProjects,
 ];
 
-export const featuredProjects: Project[] = projects.filter(
-  (project) => project.featured,
-);
+const featuredPriority = [
+  "mineral-classification-cnn",
+  "customer-churn-prediction",
+  "industrial-predictive-maintenance",
+  "image-augmentation",
+];
+
+export const featuredProjects: Project[] = projects
+  .filter((project) => project.featured)
+  .sort((a, b) => {
+    const rank = (project: Project) => {
+      const index = featuredPriority.indexOf(project.slug);
+      return index < 0 ? featuredPriority.length : index;
+    };
+    return rank(a) - rank(b);
+  });
 
 export const otherProjects: Project[] = projects.filter(
   (project) => !project.featured,

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title">
+  <title id="title">Document Intelligence - ilustrasi konsep</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0f172a"/><stop offset="1" stop-color="#4c1d95"/></linearGradient>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#cbd5e1" stroke-opacity=".11"/></pattern>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/><rect width="800" height="450" fill="url(#grid)"/>
+  <text x="55" y="55" fill="#c4b5fd" font-size="15" font-family="Arial, sans-serif">ANALISIS DOKUMEN</text>
+  <text x="53" y="112" fill="#f8fafc" font-size="34" font-family="Arial, sans-serif">Document Intelligence</text>
+  <text x="55" y="145" fill="#cbd5e1" font-size="16" font-family="Arial, sans-serif">Ilustrasi konsep proyek</text>
+  <rect x="78" y="187" width="238" height="171" rx="16" fill="#17263d" stroke="#64748b" stroke-width="1.5"/><path d="M115 208h111l25 25v100H115zm111 0v25h25m-117 19h93m-93 16h93m-93 16h61" fill="none" stroke="#c4b5fd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M335 272h30m-8-7 8 7-8 7" fill="none" stroke="#c4b5fd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="387" y="187" width="339" height="171" rx="16" fill="#17263d" stroke="#64748b" stroke-width="1.5"/><path d="M415 223h278m-278 23h190m-190 23h245m-245 23h147" fill="none" stroke="#c4b5fd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="415" y="330" fill="#e2e8f0" font-size="18" font-family="Arial, sans-serif">Ruang kerja pemeriksaan</text>
+  </svg>

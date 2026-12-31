@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title">
+  <title id="title">TERATUR - ilustrasi konsep</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0f172a"/><stop offset="1" stop-color="#14532d"/></linearGradient>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#cbd5e1" stroke-opacity=".11"/></pattern>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/><rect width="800" height="450" fill="url(#grid)"/>
+  <text x="55" y="55" fill="#86efac" font-size="15" font-family="Arial, sans-serif">OPERASIONAL BISNIS</text>
+  <text x="53" y="112" fill="#f8fafc" font-size="34" font-family="Arial, sans-serif">TERATUR</text>
+  <text x="55" y="145" fill="#cbd5e1" font-size="16" font-family="Arial, sans-serif">Ilustrasi konsep proyek</text>
+  <rect x="57" y="189" width="438" height="164" rx="16" fill="#17263d" stroke="#64748b" stroke-width="1.5"/><path d="M80 322h379M92 312v-24h33v24m22 0v-45h33v45m22 0v-61h33v61m22 0v-39h33v39m22 0v-72h33v72" fill="none" stroke="#86efac" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="80" y="224" fill="#e2e8f0" font-size="18" font-family="Arial, sans-serif">Dashboard operasional</text><rect x="526" y="189" width="218" height="164" rx="16" fill="#17263d" stroke="#64748b" stroke-width="1.5"/><path d="M550 224h158m-158 22h112m-112 22h138m-138 22h96" fill="none" stroke="#86efac" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="550" y="328" fill="#e2e8f0" font-size="18" font-family="Arial, sans-serif">Modul bisnis</text>
+  </svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title">
+  <title id="title">Predictive Maintenance - ilustrasi konsep</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0f172a"/><stop offset="1" stop-color="#164e63"/></linearGradient>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#cbd5e1" stroke-opacity=".11"/></pattern>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/><rect width="800" height="450" fill="url(#grid)"/>
+  <text x="55" y="55" fill="#67e8f9" font-size="15" font-family="Arial, sans-serif">INDUSTRIAL ANALYTICS</text>
+  <text x="53" y="112" fill="#f8fafc" font-size="34" font-family="Arial, sans-serif">Predictive Maintenance</text>
+  <text x="55" y="145" fill="#cbd5e1" font-size="16" font-family="Arial, sans-serif">Ilustrasi konsep proyek</text>
+  <rect x="55" y="191" width="233" height="161" rx="16" fill="#17263d" stroke="#64748b" stroke-width="1.5"/><circle cx="124" cy="257" r="33" fill="none" stroke="#67e8f9" stroke-width="3"/><circle cx="124" cy="257" r="12" fill="none" stroke="#67e8f9" stroke-width="3"/><path d="M124 215v12m0 60v12m-42-42h12m60 0h12m-71-30 9 9m44 44 9 9m-62 0 9-9m44-44 9-9" fill="none" stroke="#67e8f9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="177" y="253" fill="#e2e8f0" font-size="16" font-family="Arial, sans-serif">Sensor</text><text x="78" y="329" fill="#e2e8f0" font-size="18" font-family="Arial, sans-serif">Data operasi</text><path d="M299 272h30m-8-7 8 7-8 7" fill="none" stroke="#67e8f9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="350" y="191" width="181" height="161" rx="16" fill="#17263d" stroke="#64748b" stroke-width="1.5"/><path d="M378 228h126v53H378z m5 33 19-15 18 6 21-18 23 11 31-10" fill="none" stroke="#67e8f9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="370" y="329" fill="#e2e8f0" font-size="18" font-family="Arial, sans-serif">Model ML</text><path d="M541 272h30m-8-7 8 7-8 7" fill="none" stroke="#67e8f9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="591" y="191" width="155" height="161" rx="16" fill="#17263d" stroke="#64748b" stroke-width="1.5"/><path d="M615 278v-44m0 44h100m-91-9 19-16 18 5 22-21 23 9" fill="none" stroke="#67e8f9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="608" y="329" fill="#e2e8f0" font-size="18" font-family="Arial, sans-serif">Skor risiko</text>
+  </svg>

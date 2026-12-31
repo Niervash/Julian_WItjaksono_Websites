@@ -12,6 +12,11 @@ dist
 dist-ssr
 *.local
 
+# Personal resumes and Office temporary files
+/Resume_*
+/CV_*
+~$*
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

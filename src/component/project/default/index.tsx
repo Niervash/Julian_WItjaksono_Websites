@@ -36,8 +36,8 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   compact = false,
 }) => {
   const cover = project.screenshots[0];
-  const coverSrc = cover?.src ?? PROJECT_FALLBACK_IMAGE;
-  const coverAlt = cover?.alt ?? `Screenshot ${project.title} belum tersedia`;
+  const coverSrc = cover?.src ?? project.coverImage?.src ?? PROJECT_FALLBACK_IMAGE;
+  const coverAlt = cover?.alt ?? project.coverImage?.alt ?? `Screenshot ${project.title} belum tersedia`;
   const visibleTech = project.technologies.slice(0, compact ? 5 : 6);
   const remainingTech = project.technologies.length - visibleTech.length;
   const caseStudyUrl = `/projects/${project.slug}`;
@@ -57,7 +57,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
             loading="lazy"
             onError={handleImageError}
             className={`w-full h-full transition-transform duration-300 ${
-              cover
+              cover || project.coverImage
                 ? "object-cover object-top group-hover:scale-[1.02]"
                 : "object-contain"
             }`}
@@ -65,7 +65,12 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
           <span className="absolute top-3 left-3 inline-flex rounded-full bg-white/95 backdrop-blur-sm p-0.5 shadow-sm">
             <ProjectStatusBadge status={project.status} />
           </span>
-          {!cover && (
+          {!cover && project.coverImage && (
+            <span className="absolute bottom-3 left-3 bg-white/90 text-slate-600 text-[10px] font-semibold px-2.5 py-1 rounded-full">
+              Ilustrasi proyek
+            </span>
+          )}
+          {!cover && !project.coverImage && (
             <span className="absolute bottom-3 left-3 bg-white/90 backdrop-blur-sm text-slate-600 text-[10px] font-semibold px-2.5 py-1 rounded-full border border-slate-200 font-sans">
               Screenshot belum tersedia
             </span>
@@ -261,11 +266,21 @@ const ProjectsPage: React.FC = () => {
         ) : (
           <>
             {filteredFeatured.length > 0 && (
+              <>
+              <div className="mb-6">
+                <h3 className="text-xl font-bold text-slate-900 font-sans">
+                  Proyek Unggulan
+                </h3>
+                <p className="text-sm text-slate-600 font-sans mt-1">
+                  Machine learning, deep learning, dan penerapan data science.
+                </p>
+              </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 {filteredFeatured.map((project) => (
                   <ProjectCard key={project.id} project={project} />
                 ))}
               </div>
+              </>
             )}
 
             {filteredOther.length > 0 && (
@@ -285,8 +300,8 @@ const ProjectsPage: React.FC = () => {
                       Proyek Lainnya
                     </h3>
                     <p className="text-slate-600 text-sm sm:text-base font-sans mt-1 max-w-xl">
-                      Proyek dan eksperimen tambahan di luar enam proyek
-                      unggulan.
+                      Proyek web dan eksperimen tambahan sebagai pendukung
+                      portofolio.
                     </p>
                   </div>
                   <p className="text-xs sm:text-sm text-slate-500 font-sans shrink-0">

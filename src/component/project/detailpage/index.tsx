@@ -291,7 +291,7 @@ const ProjectDetailPage: React.FC = () => {
     ...(hasFeatures
       ? [{ id: "features", letter: "H", label: "Key Features" }]
       : []),
-    { id: "screenshots", letter: "I", label: "Screenshots" },
+    { id: "screenshots", letter: "I", label: "Visual Proyek" },
     ...(hasChallenges
       ? [{ id: "challenges", letter: "J", label: "Challenges & Solutions" }]
       : []),
@@ -407,6 +407,10 @@ const ProjectDetailPage: React.FC = () => {
                       </span>
                     </span>
                   </button>
+                ) : project.coverImage ? (
+                  <div className="absolute inset-0 bg-slate-900">
+                    <img src={project.coverImage.src} alt={project.coverImage.alt} className="w-full h-full object-contain" />
+                  </div>
                 ) : (
                   <div className="absolute inset-0 flex flex-col items-center justify-center bg-slate-50 p-4">
                     <img
@@ -679,7 +683,7 @@ const ProjectDetailPage: React.FC = () => {
             <CaseStudySection
               id="screenshots"
               letter="I"
-              title="Screenshots"
+              title="Visual Proyek"
               icon={<ZoomIn size={18} />}
             >
               {screenshots.length > 0 ? (
@@ -719,6 +723,13 @@ const ProjectDetailPage: React.FC = () => {
                     </figure>
                   ))}
                 </div>
+              ) : project.coverImage ? (
+                <figure className="rounded-xl border border-slate-200 overflow-hidden bg-white">
+                  <img src={project.coverImage.src} alt={project.coverImage.alt} loading="lazy" className="w-full max-h-[480px] object-contain bg-slate-900" />
+                  <figcaption className="px-3.5 py-2.5 text-xs text-slate-600 font-sans">
+                    Ilustrasi konsep proyek. Screenshot aplikasi asli belum tersedia.
+                  </figcaption>
+                </figure>
               ) : (
                 <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50/70 px-5 py-8 text-center">
                   <img
